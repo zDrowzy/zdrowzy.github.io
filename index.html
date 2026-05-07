@@ -1,406 +1,707 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>zDrowzy | Minecraft Developer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>zDrowzy | Minecraft Developer</title>
 
-  <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    body{
-      font-family:'Inter',sans-serif;
-      background:#0d1117;
-      color:white;
-      overflow-x:hidden;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    html{
-      scroll-behavior:smooth;
-    }
+<style>
 
-    /* BACKGROUND */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-    .bg{
-      position:fixed;
-      width:100%;
-      height:100%;
-      top:0;
-      left:0;
-      z-index:-1;
-      background:
-      radial-gradient(circle at top left,#1f6f4a22,transparent 25%),
-      radial-gradient(circle at bottom right,#00ff8822,transparent 25%),
-      #0d1117;
-    }
+html{
+    scroll-behavior:smooth;
+}
 
-    /* NAVBAR */
+body{
+    font-family:'Inter',sans-serif;
+    background:#0b0f14;
+    color:white;
+    overflow-x:hidden;
+}
 
-    nav{
-      width:100%;
-      padding:25px 10%;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      position:fixed;
-      top:0;
-      backdrop-filter:blur(10px);
-      background:#0d1117aa;
-      border-bottom:1px solid #ffffff10;
-      z-index:1000;
-    }
+/* BACKGROUND */
 
-    nav h1{
-      font-size:1.4rem;
-      color:#42ff9c;
-    }
+.bg{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+    radial-gradient(circle at top left,#00ff8840,transparent 25%),
+    radial-gradient(circle at bottom right,#00ff8840,transparent 25%),
+    #0b0f14;
+}
 
-    nav a{
-      color:white;
-      text-decoration:none;
-      margin-left:25px;
-      transition:.2s;
-    }
+.grid{
+    position:fixed;
+    inset:0;
+    z-index:-1;
 
-    nav a:hover{
-      color:#42ff9c;
-    }
+    background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
 
-    /* HERO */
+    background-size:50px 50px;
 
-    .hero{
-      min-height:100vh;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      text-align:center;
-      padding:0 20px;
-    }
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,1),transparent);
+}
 
-    .hero-content{
-      animation:fadeUp 1s ease;
-    }
+/* NAVBAR */
 
-    .hero h2{
-      font-size:4rem;
-      font-weight:800;
-      margin-bottom:15px;
-    }
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
 
-    .hero span{
-      color:#42ff9c;
-    }
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 
-    .hero p{
-      color:#b3b3b3;
-      font-size:1.1rem;
-      max-width:700px;
-      margin:auto;
-      line-height:1.7;
-    }
+    padding:24px 10%;
 
-    .buttons{
-      margin-top:35px;
-    }
+    backdrop-filter:blur(12px);
+    background:#0b0f1490;
 
-    .btn{
-      display:inline-block;
-      padding:14px 30px;
-      border-radius:12px;
-      text-decoration:none;
-      font-weight:600;
-      margin:10px;
-      transition:.25s;
-    }
+    border-bottom:1px solid rgba(255,255,255,0.05);
 
-    .primary{
-      background:#42ff9c;
-      color:black;
-    }
+    z-index:1000;
+}
 
-    .primary:hover{
-      transform:translateY(-3px);
-      box-shadow:0 0 20px #42ff9c55;
-    }
+.logo{
+    font-size:1.3rem;
+    font-weight:700;
+    color:#45ff9f;
+}
 
-    .secondary{
-      border:1px solid #42ff9c;
-      color:#42ff9c;
-    }
+.nav-links a{
+    text-decoration:none;
+    color:#d0d0d0;
+    margin-left:30px;
+    transition:0.25s;
+    font-weight:500;
+}
 
-    .secondary:hover{
-      background:#42ff9c;
-      color:black;
-    }
+.nav-links a:hover{
+    color:#45ff9f;
+}
 
-    /* SECTION */
+/* HERO */
 
-    section{
-      padding:110px 10%;
-    }
+.hero{
+    min-height:100vh;
 
-    .title{
-      font-size:2.5rem;
-      margin-bottom:50px;
-      text-align:center;
-    }
+    display:flex;
+    justify-content:center;
+    align-items:center;
 
-    .title span{
-      color:#42ff9c;
-    }
+    text-align:center;
+    padding:0 20px;
+}
 
-    /* CARDS */
+.hero-content{
+    max-width:900px;
+    animation:fadeUp 1s ease;
+}
 
-    .cards{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-      gap:25px;
-    }
+.badge{
+    display:inline-block;
 
-    .card{
-      background:#161b22;
-      border:1px solid #ffffff10;
-      padding:30px;
-      border-radius:18px;
-      transition:.3s;
-    }
+    padding:10px 18px;
 
-    .card:hover{
-      transform:translateY(-8px);
-      border-color:#42ff9c55;
-      box-shadow:0 0 25px #42ff9c15;
-    }
+    border:1px solid rgba(69,255,159,0.2);
 
-    .card h3{
-      margin-bottom:15px;
-      color:#42ff9c;
-    }
+    background:rgba(69,255,159,0.08);
 
-    .card p{
-      color:#bdbdbd;
-      line-height:1.6;
-    }
+    border-radius:999px;
 
-    /* PLUGINS */
+    color:#45ff9f;
 
-    .plugins{
-      display:flex;
-      flex-wrap:wrap;
-      justify-content:center;
-      gap:15px;
-    }
+    margin-bottom:30px;
 
-    .plugin{
-      background:#161b22;
-      border:1px solid #42ff9c30;
-      padding:12px 20px;
-      border-radius:999px;
-      transition:.2s;
-    }
+    font-size:0.9rem;
+}
 
-    .plugin:hover{
-      background:#42ff9c;
-      color:black;
-    }
+.hero h1{
+    font-size:5rem;
+    font-weight:800;
+    line-height:1.05;
+    margin-bottom:20px;
+}
 
-    /* CONTACT */
+.hero h1 span{
+    color:#45ff9f;
+}
 
-    .contact{
-      text-align:center;
-    }
+.hero p{
+    color:#b0b0b0;
+    font-size:1.2rem;
+    line-height:1.8;
+    max-width:750px;
+    margin:auto;
+}
 
-    .discord{
-      font-size:1.3rem;
-      margin-top:20px;
-      color:#42ff9c;
-    }
+.hero-buttons{
+    margin-top:45px;
+}
 
-    footer{
-      text-align:center;
-      padding:30px;
-      color:#777;
-      border-top:1px solid #ffffff10;
-    }
+.btn{
+    display:inline-block;
 
-    /* ANIMATIONS */
+    padding:16px 34px;
 
-    @keyframes fadeUp{
-      from{
+    border-radius:14px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    margin:10px;
+
+    transition:0.3s;
+}
+
+.btn-primary{
+    background:#45ff9f;
+    color:black;
+
+    box-shadow:0 0 30px rgba(69,255,159,0.25);
+}
+
+.btn-primary:hover{
+    transform:translateY(-4px);
+    box-shadow:0 0 40px rgba(69,255,159,0.45);
+}
+
+.btn-secondary{
+    border:1px solid rgba(69,255,159,0.35);
+    color:#45ff9f;
+    background:rgba(255,255,255,0.03);
+}
+
+.btn-secondary:hover{
+    background:#45ff9f;
+    color:black;
+}
+
+/* SECTION */
+
+section{
+    padding:120px 10%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title h2{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.section-title span{
+    color:#45ff9f;
+}
+
+.section-title p{
+    color:#9f9f9f;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:28px;
+}
+
+.card{
+    background:rgba(255,255,255,0.03);
+
+    border:1px solid rgba(255,255,255,0.05);
+
+    padding:35px;
+
+    border-radius:24px;
+
+    transition:0.35s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+
+    border-color:rgba(69,255,159,0.25);
+
+    box-shadow:0 0 35px rgba(69,255,159,0.08);
+}
+
+.card-icon{
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+.card h3{
+    margin-bottom:15px;
+    font-size:1.3rem;
+}
+
+.card p{
+    color:#b0b0b0;
+    line-height:1.7;
+}
+
+/* PLUGINS */
+
+.plugins{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:16px;
+}
+
+.plugin{
+    padding:14px 22px;
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,0.04);
+
+    border:1px solid rgba(69,255,159,0.12);
+
+    transition:0.25s;
+}
+
+.plugin:hover{
+    background:#45ff9f;
+    color:black;
+    transform:translateY(-3px);
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.stat{
+    text-align:center;
+
+    padding:40px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,0.03);
+
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.stat h3{
+    font-size:3rem;
+    color:#45ff9f;
+    margin-bottom:10px;
+}
+
+.stat p{
+    color:#a0a0a0;
+}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,0.08);
+
+    transition:0.35s;
+}
+
+.gallery img:hover{
+    transform:scale(1.02);
+}
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+}
+
+.contact-box{
+    max-width:700px;
+    margin:auto;
+
+    padding:50px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,0.03);
+
+    border:1px solid rgba(255,255,255,0.06);
+}
+
+.contact-box h2{
+    font-size:2.5rem;
+    margin-bottom:20px;
+}
+
+.contact-box p{
+    color:#b0b0b0;
+    line-height:1.8;
+}
+
+.discord{
+    margin-top:35px;
+
+    font-size:1.4rem;
+    font-weight:700;
+
+    color:#45ff9f;
+}
+
+/* FOOTER */
+
+footer{
+    padding:40px;
+    text-align:center;
+    color:#777;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+
+    from{
         opacity:0;
         transform:translateY(40px);
-      }
-      to{
+    }
+
+    to{
         opacity:1;
         transform:translateY(0);
-      }
     }
 
-    @media(max-width:768px){
+}
 
-      .hero h2{
-        font-size:2.7rem;
-      }
+/* MOBILE */
 
-      nav{
-        padding:20px;
-      }
+@media(max-width:900px){
 
-      nav div{
+    .hero h1{
+        font-size:3.4rem;
+    }
+
+    .nav-links{
         display:none;
-      }
-
-      section{
-        padding:90px 7%;
-      }
     }
 
-  </style>
+    section{
+        padding:100px 7%;
+    }
+
+}
+
+</style>
 </head>
+
 <body>
 
-  <div class="bg"></div>
+<div class="bg"></div>
+<div class="grid"></div>
 
-  <nav>
-    <h1>zDrowzy</h1>
+<!-- NAVBAR -->
 
-    <div>
-      <a href="#services">Servicios</a>
-      <a href="#plugins">Plugins</a>
-      <a href="#contact">Contacto</a>
-    </div>
-  </nav>
+<nav>
 
-  <!-- HERO -->
+<div class="logo">
+zDrowzy
+</div>
 
-  <section class="hero">
+<div class="nav-links">
+<a href="#about">Sobre mí</a>
+<a href="#services">Servicios</a>
+<a href="#plugins">Plugins</a>
+<a href="#contact">Contacto</a>
+</div>
 
-    <div class="hero-content">
+</nav>
 
-      <h2>
-        Minecraft Server <span>Developer</span>
-      </h2>
+<!-- HERO -->
 
-      <p>
-        Más de 4 años de experiencia configurando, optimizando
-        y administrando servidores Minecraft SMP, Economy,
-        Factions y PvP.
-      </p>
+<section class="hero">
 
-      <div class="buttons">
-        <a class="btn primary" href="https://discord.com" target="_blank">
-          Contactarme
-        </a>
+<div class="hero-content">
 
-        <a class="btn secondary" href="#services">
-          Ver servicios
-        </a>
-      </div>
+<div class="badge">
+⚡ Minecraft Server Developer
+</div>
 
-    </div>
+<h1>
+Building Better <span>Minecraft Servers</span>
+</h1>
 
-  </section>
+<p>
+Experiencia en configuración, optimización y administración
+de servidores SMP, Economy y PvP, enfocándome en estabilidad,
+organización y una mejor experiencia para los jugadores.
+</p>
 
-  <!-- SERVICES -->
+<div class="hero-buttons">
 
-  <section id="services">
+<a href="#contact" class="btn btn-primary">
+Contactarme
+</a>
 
-    <h2 class="title">
-      Mis <span>Servicios</span>
-    </h2>
+<a href="#services" class="btn btn-secondary">
+Ver servicios
+</a>
 
-    <div class="cards">
+</div>
 
-      <div class="card">
-        <h3>⚙ Configuración</h3>
-        <p>
-          Configuración completa de plugins,
-          permisos, menús, scoreboards y sistemas.
-        </p>
-      </div>
+</div>
 
-      <div class="card">
-        <h3>🚀 Optimización</h3>
-        <p>
-          Optimización avanzada para mantener
-          20 TPS estables y reducir lag.
-        </p>
-      </div>
+</section>
 
-      <div class="card">
-        <h3>🛡 Administración</h3>
-        <p>
-          Gestión de staff, moderación,
-          sanciones y organización del servidor.
-        </p>
-      </div>
+<!-- ABOUT -->
 
-      <div class="card">
-        <h3>🎨 Diseño</h3>
-        <p>
-          Diseño de TAB, scoreboards,
-          chats y estética general del servidor.
-        </p>
-      </div>
+<section id="about">
 
-    </div>
+<div class="section-title">
 
-  </section>
+<h2>
+Sobre <span>mí</span>
+</h2>
 
-  <!-- PLUGINS -->
+<p>
+Experiencia trabajando con plugins, configuración avanzada y optimización.
+</p>
 
-  <section id="plugins">
+</div>
 
-    <h2 class="title">
-      Plugins que <span>manejo</span>
-    </h2>
+<div class="stats">
 
-    <div class="plugins">
+<div class="stat">
+<h3>4+</h3>
+<p>Años de experiencia</p>
+</div>
 
-      <div class="plugin">EssentialsX</div>
-      <div class="plugin">LuckPerms</div>
-      <div class="plugin">TAB</div>
-      <div class="plugin">PlaceholderAPI</div>
-      <div class="plugin">DeluxeMenus</div>
-      <div class="plugin">ViaVersion</div>
-      <div class="plugin">WorldEdit</div>
-      <div class="plugin">WorldGuard</div>
-      <div class="plugin">AuthMe</div>
-      <div class="plugin">LiteBans</div>
-      <div class="plugin">Vault</div>
+<div class="stat">
+<h3>20 TPS</h3>
+<p>Optimización estable</p>
+</div>
 
-    </div>
+<div class="stat">
+<h3>50+</h3>
+<p>Plugins configurados</p>
+</div>
 
-  </section>
+</div>
 
-  <!-- CONTACT -->
+</section>
 
-  <section id="contact" class="contact">
+<!-- SERVICES -->
 
-    <h2 class="title">
-      <span>Contacto</span>
-    </h2>
+<section id="services">
 
-    <p>
-      Disponible para proyectos, servidores y configuraciones.
-    </p>
+<div class="section-title">
 
-    <div class="discord">
-      Discord: @zdrowzy_
-    </div>
+<h2>
+Mis <span>Servicios</span>
+</h2>
 
-  </section>
+<p>
+Configuración y administración profesional de servidores Minecraft.
+</p>
 
-  <footer>
-    © 2026 zDrowzy - Minecraft Developer
-  </footer>
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<div class="card-icon">⚙</div>
+
+<h3>Configuración</h3>
+
+<p>
+Configuración de plugins, permisos,
+GUIs, scoreboards, chats y sistemas completos.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">🚀</div>
+
+<h3>Optimización</h3>
+
+<p>
+Optimización avanzada para mantener
+20 TPS estables y reducir el lag.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">🛡</div>
+
+<h3>Administración</h3>
+
+<p>
+Gestión de staff, moderación,
+sanciones y organización del servidor.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">🎨</div>
+
+<h3>Diseño</h3>
+
+<p>
+Diseño de TAB, scoreboards,
+menús y estética general del servidor.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">🔒</div>
+
+<h3>Seguridad</h3>
+
+<p>
+Configuración anti-grief,
+protecciones y sistemas de seguridad.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-icon">📦</div>
+
+<h3>Soporte</h3>
+
+<p>
+Ayuda en mantenimiento,
+errores y configuración general.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PLUGINS -->
+
+<section id="plugins">
+
+<div class="section-title">
+
+<h2>
+Plugins que <span>manejo</span>
+</h2>
+
+<p>
+Herramientas y plugins usados frecuentemente.
+</p>
+
+</div>
+
+<div class="plugins">
+
+<div class="plugin">EssentialsX</div>
+<div class="plugin">LuckPerms</div>
+<div class="plugin">TAB</div>
+<div class="plugin">PlaceholderAPI</div>
+<div class="plugin">DeluxeMenus</div>
+<div class="plugin">ViaVersion</div>
+<div class="plugin">WorldEdit</div>
+<div class="plugin">WorldGuard</div>
+<div class="plugin">Vault</div>
+<div class="plugin">LiteBans</div>
+<div class="plugin">AuthMe</div>
+<div class="plugin">CMI</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section>
+
+<div class="section-title">
+
+<h2>
+Server <span>Showcase</span>
+</h2>
+
+<p>
+Podés reemplazar estas imágenes por screenshots reales.
+</p>
+
+</div>
+
+<div class="gallery">
+
+<img src="https://picsum.photos/600/400?1">
+<img src="https://picsum.photos/600/400?2">
+<img src="https://picsum.photos/600/400?3">
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+<div class="contact-box">
+
+<h2>
+¿Interesado en trabajar conmigo?
+</h2>
+
+<p>
+Disponible para proyectos, configuraciones y administración
+de servidores Minecraft.
+</p>
+
+<div class="discord">
+Discord: @zdrowzy_
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 zDrowzy — Minecraft Developer
+</footer>
 
 </body>
 </html>

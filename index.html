@@ -31,7 +31,7 @@ html{
 
 body{
     font-family:'Inter',sans-serif;
-    background:#0b0f14;
+    background:#070b11;
     color:white;
     overflow-x:hidden;
 }
@@ -43,26 +43,47 @@ body{
 .bg{
     position:fixed;
     inset:0;
-    z-index:-3;
+    z-index:-4;
 
     background:
     radial-gradient(circle at top left,#00ff8840,transparent 25%),
     radial-gradient(circle at bottom right,#00ff8840,transparent 25%),
-    #0b0f14;
+    #070b11;
 }
 
 .grid{
     position:fixed;
     inset:0;
-    z-index:-2;
+    z-index:-3;
 
     background-image:
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
 
     background-size:50px 50px;
 
     mask-image:linear-gradient(to bottom,rgba(0,0,0,1),transparent);
+}
+
+/* ========================= */
+/* GLOW */
+/* ========================= */
+
+.glow{
+    position:fixed;
+    width:500px;
+    height:500px;
+
+    background:#00ff8840;
+
+    border-radius:50%;
+
+    filter:blur(120px);
+
+    z-index:-2;
+
+    top:-200px;
+    right:-100px;
 }
 
 /* ========================= */
@@ -81,8 +102,8 @@ body{
     position:absolute;
     bottom:-120px;
 
-    width:12px;
-    height:12px;
+    width:14px;
+    height:14px;
 
     background:#45ff9f;
 
@@ -90,45 +111,15 @@ body{
 
     opacity:0.12;
 
-    filter:blur(1px);
-
-    animation:float 20s linear infinite;
+    animation:float 18s linear infinite;
 }
 
-.particles span:nth-child(1){
-    left:10%;
-    width:18px;
-    height:18px;
-}
-
-.particles span:nth-child(2){
-    left:25%;
-    animation-duration:17s;
-}
-
-.particles span:nth-child(3){
-    left:40%;
-    width:20px;
-    height:20px;
-    animation-duration:23s;
-}
-
-.particles span:nth-child(4){
-    left:58%;
-    animation-duration:16s;
-}
-
-.particles span:nth-child(5){
-    left:75%;
-    width:15px;
-    height:15px;
-    animation-duration:24s;
-}
-
-.particles span:nth-child(6){
-    left:92%;
-    animation-duration:19s;
-}
+.particles span:nth-child(1){left:10%;}
+.particles span:nth-child(2){left:22%;animation-duration:14s;}
+.particles span:nth-child(3){left:40%;animation-duration:21s;}
+.particles span:nth-child(4){left:58%;animation-duration:16s;}
+.particles span:nth-child(5){left:76%;animation-duration:24s;}
+.particles span:nth-child(6){left:92%;animation-duration:18s;}
 
 /* ========================= */
 /* NAVBAR */
@@ -147,9 +138,9 @@ nav{
 
     backdrop-filter:blur(12px);
 
-    background:#0b0f1490;
+    background:#070b1190;
 
-    border-bottom:1px solid rgba(255,255,255,0.05);
+    border-bottom:1px solid rgba(255,255,255,0.04);
 
     z-index:1000;
 }
@@ -157,15 +148,17 @@ nav{
 .logo{
     font-size:1.3rem;
     font-weight:700;
+
     color:#45ff9f;
 }
 
 .nav-links a{
     text-decoration:none;
-    color:#d0d0d0;
+    color:#d2d2d2;
+
     margin-left:30px;
+
     transition:0.25s;
-    font-weight:500;
 }
 
 .nav-links a:hover{
@@ -184,18 +177,20 @@ nav{
     align-items:center;
 
     text-align:center;
+
     padding:0 20px;
 }
 
 .hero-content{
-    max-width:950px;
+    max-width:1000px;
+
     animation:fadeUp 1s ease;
 }
 
 .badge{
     display:inline-block;
 
-    padding:10px 18px;
+    padding:11px 18px;
 
     border-radius:999px;
 
@@ -206,28 +201,29 @@ nav{
     color:#45ff9f;
 
     margin-bottom:30px;
-
-    font-size:0.95rem;
 }
 
 .hero h1{
-    font-size:5rem;
-    line-height:1.05;
+    font-size:5.8rem;
+    line-height:1;
+
     font-weight:800;
 
-    margin-bottom:25px;
+    margin-bottom:28px;
 }
 
 .hero h1 span{
     color:#45ff9f;
+
+    text-shadow:0 0 25px rgba(69,255,159,0.35);
 }
 
 .hero p{
-    color:#b5b5b5;
+    color:#a8a8a8;
 
     font-size:1.2rem;
 
-    line-height:1.8;
+    line-height:1.9;
 
     max-width:760px;
 
@@ -238,21 +234,20 @@ nav{
     display:flex;
     justify-content:center;
     flex-wrap:wrap;
+
     gap:14px;
 
-    margin-top:40px;
+    margin-top:45px;
 }
 
 .hero-tag{
-    padding:12px 20px;
+    padding:13px 20px;
 
     border-radius:999px;
 
-    background:rgba(255,255,255,0.04);
+    background:rgba(255,255,255,0.03);
 
-    border:1px solid rgba(69,255,159,0.12);
-
-    color:#d8d8d8;
+    border:1px solid rgba(69,255,159,0.1);
 
     transition:0.25s;
 }
@@ -262,17 +257,17 @@ nav{
 
     border-color:#45ff9f;
 
-    box-shadow:0 0 20px rgba(69,255,159,0.15);
+    box-shadow:0 0 25px rgba(69,255,159,0.12);
 }
 
 .hero-buttons{
-    margin-top:50px;
+    margin-top:55px;
 }
 
 .btn{
     display:inline-block;
 
-    padding:16px 34px;
+    padding:17px 34px;
 
     border-radius:14px;
 
@@ -280,28 +275,29 @@ nav{
 
     font-weight:600;
 
-    margin:10px;
-
     transition:0.3s;
+
+    margin:10px;
 }
 
 .btn-primary{
     background:#45ff9f;
+
     color:black;
 
-    box-shadow:0 0 30px rgba(69,255,159,0.25);
+    box-shadow:0 0 35px rgba(69,255,159,0.2);
 }
 
 .btn-primary:hover{
-    transform:translateY(-4px);
+    transform:translateY(-5px);
 
     box-shadow:0 0 45px rgba(69,255,159,0.45);
 }
 
 .btn-secondary{
-    border:1px solid rgba(69,255,159,0.3);
-
     background:rgba(255,255,255,0.03);
+
+    border:1px solid rgba(69,255,159,0.15);
 
     color:#45ff9f;
 }
@@ -321,11 +317,13 @@ section{
 
 .section-title{
     text-align:center;
+
     margin-bottom:70px;
 }
 
 .section-title h2{
     font-size:3rem;
+
     margin-bottom:15px;
 }
 
@@ -334,7 +332,7 @@ section{
 }
 
 .section-title p{
-    color:#9f9f9f;
+    color:#9d9d9d;
 }
 
 /* ========================= */
@@ -343,20 +341,22 @@ section{
 
 .stats{
     display:grid;
+
     grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-    gap:25px;
+
+    gap:28px;
 }
 
 .stat{
-    text-align:center;
-
-    padding:45px;
-
-    border-radius:26px;
-
     background:rgba(255,255,255,0.03);
 
     border:1px solid rgba(255,255,255,0.05);
+
+    padding:45px;
+
+    border-radius:28px;
+
+    text-align:center;
 
     transition:0.3s;
 }
@@ -366,13 +366,15 @@ section{
 
     border-color:rgba(69,255,159,0.2);
 
-    box-shadow:0 0 30px rgba(69,255,159,0.08);
+    box-shadow:0 0 35px rgba(69,255,159,0.08);
 }
 
 .stat h3{
     font-size:3rem;
+
     color:#45ff9f;
-    margin-bottom:10px;
+
+    margin-bottom:12px;
 }
 
 .stat p{
@@ -385,7 +387,9 @@ section{
 
 .cards{
     display:grid;
+
     grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
     gap:28px;
 }
 
@@ -394,9 +398,9 @@ section{
 
     border:1px solid rgba(255,255,255,0.05);
 
-    padding:35px;
+    padding:38px;
 
-    border-radius:26px;
+    border-radius:28px;
 
     transition:0.35s;
 }
@@ -406,22 +410,25 @@ section{
 
     border-color:rgba(69,255,159,0.22);
 
-    box-shadow:0 0 35px rgba(69,255,159,0.08);
+    box-shadow:0 0 40px rgba(69,255,159,0.08);
 }
 
 .card-icon{
     font-size:2rem;
+
     margin-bottom:20px;
 }
 
 .card h3{
-    font-size:1.3rem;
+    font-size:1.35rem;
+
     margin-bottom:15px;
 }
 
 .card p{
-    color:#b5b5b5;
-    line-height:1.7;
+    color:#b0b0b0;
+
+    line-height:1.8;
 }
 
 /* ========================= */
@@ -430,8 +437,9 @@ section{
 
 .plugins{
     display:flex;
-    flex-wrap:wrap;
     justify-content:center;
+    flex-wrap:wrap;
+
     gap:16px;
 }
 
@@ -440,7 +448,7 @@ section{
 
     border-radius:999px;
 
-    background:rgba(255,255,255,0.04);
+    background:rgba(255,255,255,0.03);
 
     border:1px solid rgba(69,255,159,0.12);
 
@@ -449,35 +457,82 @@ section{
 
 .plugin:hover{
     background:#45ff9f;
+
     color:black;
 
     transform:translateY(-4px);
 }
 
 /* ========================= */
-/* GALLERY */
+/* TIMELINE */
 /* ========================= */
 
-.gallery{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:25px;
+.timeline{
+    position:relative;
+
+    max-width:900px;
+
+    margin:auto;
 }
 
-.gallery img{
-    width:100%;
+.timeline::before{
+    content:"";
 
-    border-radius:22px;
+    position:absolute;
 
-    border:1px solid rgba(255,255,255,0.06);
+    left:50%;
 
-    transition:0.35s;
+    top:0;
+
+    width:2px;
+    height:100%;
+
+    background:rgba(69,255,159,0.15);
 }
 
-.gallery img:hover{
-    transform:scale(1.03);
+.timeline-item{
+    position:relative;
 
-    box-shadow:0 0 35px rgba(69,255,159,0.1);
+    width:50%;
+
+    padding:20px 40px;
+}
+
+.timeline-item:nth-child(odd){
+    left:0;
+    text-align:right;
+}
+
+.timeline-item:nth-child(even){
+    left:50%;
+}
+
+.timeline-content{
+    background:rgba(255,255,255,0.03);
+
+    border:1px solid rgba(255,255,255,0.05);
+
+    padding:30px;
+
+    border-radius:24px;
+
+    transition:0.3s;
+}
+
+.timeline-content:hover{
+    transform:translateY(-6px);
+
+    border-color:rgba(69,255,159,0.2);
+}
+
+.timeline-content h3{
+    margin-bottom:12px;
+}
+
+.timeline-content p{
+    color:#aaaaaa;
+
+    line-height:1.7;
 }
 
 /* ========================= */
@@ -489,35 +544,38 @@ section{
 }
 
 .contact-box{
-    max-width:760px;
+    max-width:780px;
 
     margin:auto;
 
-    padding:60px;
+    padding:70px;
 
-    border-radius:32px;
+    border-radius:34px;
 
     background:rgba(255,255,255,0.03);
 
-    border:1px solid rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.05);
 
     box-shadow:0 0 40px rgba(69,255,159,0.05);
 }
 
 .contact-box h2{
-    font-size:2.8rem;
+    font-size:3rem;
+
     margin-bottom:20px;
 }
 
 .contact-box p{
     color:#b0b0b0;
-    line-height:1.8;
+
+    line-height:1.9;
 }
 
 .discord{
     margin-top:35px;
 
     font-size:1.5rem;
+
     font-weight:700;
 
     color:#45ff9f;
@@ -529,8 +587,10 @@ section{
 
 footer{
     padding:40px;
+
     text-align:center;
-    color:#777;
+
+    color:#6f6f6f;
 }
 
 /* ========================= */
@@ -573,10 +633,10 @@ footer{
 /* MOBILE */
 /* ========================= */
 
-@media(max-width:900px){
+@media(max-width:950px){
 
     .hero h1{
-        font-size:3.4rem;
+        font-size:3.8rem;
     }
 
     .nav-links{
@@ -587,8 +647,18 @@ footer{
         padding:100px 7%;
     }
 
-    .contact-box{
-        padding:40px;
+    .timeline::before{
+        left:20px;
+    }
+
+    .timeline-item{
+        width:100%;
+        left:0 !important;
+
+        text-align:left !important;
+
+        padding-left:60px;
+        padding-right:0;
     }
 
 }
@@ -603,6 +673,7 @@ footer{
 
 <div class="bg"></div>
 <div class="grid"></div>
+<div class="glow"></div>
 
 <!-- PARTICLES -->
 
@@ -627,7 +698,7 @@ zDrowzy
 <a href="#about">Sobre mí</a>
 <a href="#services">Servicios</a>
 <a href="#plugins">Plugins</a>
-<a href="#showcase">Showcase</a>
+<a href="#experience">Experiencia</a>
 <a href="#contact">Contacto</a>
 </div>
 
@@ -644,13 +715,13 @@ zDrowzy
 </div>
 
 <h1>
-Building Better <span>Minecraft Servers</span>
+Building Better <span>Servers</span>
 </h1>
 
 <p>
 Experiencia en configuración, optimización y administración
-de servidores SMP, Economy y PvP, enfocándome en estabilidad,
-organización y una mejor experiencia para los jugadores.
+de servidores Minecraft SMP, Economy y PvP, enfocándome
+en estabilidad, organización y una experiencia profesional.
 </p>
 
 <div class="hero-tags">
@@ -689,7 +760,7 @@ Sobre <span>mí</span>
 </h2>
 
 <p>
-Experiencia trabajando con plugins, configuración avanzada y optimización.
+Experiencia trabajando con configuración avanzada, administración y optimización.
 </p>
 
 </div>
@@ -709,64 +780,6 @@ Experiencia trabajando con plugins, configuración avanzada y optimización.
 <div class="stat">
 <h3>50+</h3>
 <p>Plugins configurados</p>
-</div>
-
-</div>
-
-</section>
-
-<!-- WHY ME -->
-
-<section>
-
-<div class="section-title">
-
-<h2>
-¿Por qué <span>elegirme?</span>
-</h2>
-
-<p>
-Enfoque en estabilidad, organización y estética moderna.
-</p>
-
-</div>
-
-<div class="cards">
-
-<div class="card">
-
-<div class="card-icon">⚡</div>
-
-<h3>Rendimiento</h3>
-
-<p>
-Optimización enfocada en estabilidad y reducción de lag.
-</p>
-
-</div>
-
-<div class="card">
-
-<div class="card-icon">🎯</div>
-
-<h3>Detalle</h3>
-
-<p>
-Configuraciones organizadas y cuidadas visualmente.
-</p>
-
-</div>
-
-<div class="card">
-
-<div class="card-icon">💬</div>
-
-<h3>Comunicación</h3>
-
-<p>
-Soporte claro y ayuda durante el desarrollo del servidor.
-</p>
-
 </div>
 
 </div>
@@ -798,8 +811,7 @@ Configuración y administración profesional de servidores Minecraft.
 <h3>Configuración</h3>
 
 <p>
-Configuración de plugins, permisos,
-GUIs, scoreboards, chats y sistemas completos.
+Configuración de plugins, GUIs, permisos, chats, scoreboards y sistemas completos.
 </p>
 
 </div>
@@ -811,8 +823,7 @@ GUIs, scoreboards, chats y sistemas completos.
 <h3>Optimización</h3>
 
 <p>
-Optimización avanzada para mantener
-20 TPS estables y reducir el lag.
+Optimización avanzada para mantener estabilidad y reducir el lag del servidor.
 </p>
 
 </div>
@@ -824,8 +835,7 @@ Optimización avanzada para mantener
 <h3>Administración</h3>
 
 <p>
-Gestión de staff, moderación,
-sanciones y organización del servidor.
+Gestión de staff, moderación, organización y mantenimiento del servidor.
 </p>
 
 </div>
@@ -837,8 +847,7 @@ sanciones y organización del servidor.
 <h3>Diseño</h3>
 
 <p>
-Diseño de TAB, scoreboards,
-menús y estética general del servidor.
+Diseño visual de TAB, scoreboards, menús y experiencia general.
 </p>
 
 </div>
@@ -850,8 +859,7 @@ menús y estética general del servidor.
 <h3>Seguridad</h3>
 
 <p>
-Configuración anti-grief,
-protecciones y sistemas de seguridad.
+Configuración anti-grief, protección y sistemas de seguridad.
 </p>
 
 </div>
@@ -863,8 +871,7 @@ protecciones y sistemas de seguridad.
 <h3>Soporte</h3>
 
 <p>
-Ayuda en mantenimiento,
-errores y configuración general.
+Ayuda en mantenimiento, errores y configuración general del servidor.
 </p>
 
 </div>
@@ -884,7 +891,7 @@ Plugins que <span>manejo</span>
 </h2>
 
 <p>
-Herramientas y plugins usados frecuentemente.
+Plugins y herramientas usadas frecuentemente.
 </p>
 
 </div>
@@ -901,34 +908,86 @@ Herramientas y plugins usados frecuentemente.
 <div class="plugin">WorldGuard</div>
 <div class="plugin">Vault</div>
 <div class="plugin">LiteBans</div>
-<div class="plugin">AuthMe</div>
 <div class="plugin">CMI</div>
+<div class="plugin">AuthMe</div>
 
 </div>
 
 </section>
 
-<!-- SHOWCASE -->
+<!-- EXPERIENCE -->
 
-<section id="showcase">
+<section id="experience">
 
 <div class="section-title">
 
 <h2>
-Server <span>Showcase</span>
+Mi <span>Experiencia</span>
 </h2>
 
 <p>
-Reemplazá estas imágenes por screenshots reales de tus servidores.
+Experiencia trabajando con diferentes tipos de servidores.
 </p>
 
 </div>
 
-<div class="gallery">
+<div class="timeline">
 
-<img src="https://picsum.photos/700/450?1">
-<img src="https://picsum.photos/700/450?2">
-<img src="https://picsum.photos/700/450?3">
+<div class="timeline-item">
+
+<div class="timeline-content">
+
+<h3>SMP Servers</h3>
+
+<p>
+Configuración de economía, permisos, protección y optimización general.
+</p>
+
+</div>
+
+</div>
+
+<div class="timeline-item">
+
+<div class="timeline-content">
+
+<h3>Economy Servers</h3>
+
+<p>
+Configuración de tiendas, balance económico y menús personalizados.
+</p>
+
+</div>
+
+</div>
+
+<div class="timeline-item">
+
+<div class="timeline-content">
+
+<h3>PvP Networks</h3>
+
+<p>
+Optimización de rendimiento, TAB, scoreboards y sistemas competitivos.
+</p>
+
+</div>
+
+</div>
+
+<div class="timeline-item">
+
+<div class="timeline-content">
+
+<h3>Server Management</h3>
+
+<p>
+Administración, organización de staff y mantenimiento del servidor.
+</p>
+
+</div>
+
+</div>
 
 </div>
 
@@ -956,8 +1015,6 @@ Discord: @zdrowzy_
 </div>
 
 </section>
-
-<!-- FOOTER -->
 
 <footer>
 © 2026 zDrowzy — Minecraft Developer
